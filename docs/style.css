@@ -1,0 +1,49 @@
+:root {
+  color-scheme: light;
+  font-family: "DM Sans", system-ui, sans-serif;
+  color: #152a28;
+  background: #deebe6;
+  --deep-green: #103d36;
+  --lime: #c5eea7;
+  --mist: #eff6f2;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(910px, 100% - 2rem); margin: clamp(1rem, 6vw, 4.5rem) auto; }
+header { padding-block: 0.35rem 1.8rem; }
+h1 { margin: 0; font-size: clamp(2.7rem, 9vw, 6rem); line-height: 0.95; letter-spacing: -0.075em; }
+header p { margin: 0.65rem 0 0; }
+.game { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); border-radius: 1.35rem; overflow: hidden; background: var(--deep-green); color: white; }
+.play-area { padding: clamp(0.8rem, 3.5vw, 2.2rem); background: #f6fbf8; }
+.board { display: grid; grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: clamp(0.35rem, 1.25vw, 0.7rem); aspect-ratio: 1; }
+button, select { font: inherit; }
+.board button {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid #b1cdc2;
+  border-radius: clamp(0.4rem, 2vw, 0.85rem);
+  background: #d9ebe3;
+  color: #1a5048;
+  line-height: 1;
+  font-size: clamp(2.2rem, 8vw, 5.1rem);
+  font-weight: 800;
+}
+.board button:enabled:hover { background: #bdddcf; }
+.board button[data-mark="O"] { color: #9a3b25; }
+.board button.winning { background: var(--lime); color: #193b25; border-color: #5d9e65; }
+.game-panel { display: flex; flex-direction: column; justify-content: center; padding: clamp(1.2rem, 4.5vw, 3rem); }
+label { font-weight: 650; }
+select { display: block; max-width: 100%; width: fit-content; margin-top: 0.4rem; background: var(--mist); color: #152a28; border: 1px solid #a4c6b9; padding: 0.55rem; border-radius: 0.45rem; }
+#status { font-size: clamp(1.6rem, 5vw, 3.4rem); font-weight: 750; letter-spacing: -0.04em; margin: 1.1rem 0; }
+.buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.buttons button { color: white; background: transparent; border: 1px solid #a4c6b9; padding: 0.55rem 0.85rem; border-radius: 0.45rem; }
+.buttons .primary { background: var(--lime); color: #153229; border-color: var(--lime); font-weight: 700; }
+button:enabled { cursor: pointer; }
+.buttons button:disabled { opacity: 0.5; }
+:focus-visible { outline: 3px solid #b55b33; outline-offset: 3px; }
+@media (max-width: 575px) {
+  .game { grid-template-columns: minmax(0, 1fr); }
+  .board { width: min(100%, 340px); margin: auto; }
+}

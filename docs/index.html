@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tic-Tac-Toe Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="minimax.js" defer></script>
+  <script src="table.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Tic-Tac-Toe</h1>
+      <p>Play a friend on this device or face the minimax computer.</p>
+    </header>
+    <section class="game" aria-label="Tic-Tac-Toe game">
+      <div class="play-area">
+        <div id="board" class="board" role="group" aria-label="Game board"></div>
+      </div>
+      <div class="game-panel">
+        <label for="mode">Game mode</label>
+        <select id="mode">
+          <option value="two">Two players</option>
+          <option value="X">Computer · You are X</option>
+          <option value="O">Computer · You are O</option>
+        </select>
+        <p id="status" role="status"></p>
+        <div class="buttons">
+          <button id="reset" type="button" class="primary">New game</button>
+          <button id="undo" type="button">Undo</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
